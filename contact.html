@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="fr-FR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Contactez INFOSECURE+ — Nos experts sont disponibles 24/7 pour répondre à vos questions.">
+    <meta name="keywords" content="contact, support, aide, INFOSECURE+">
+    <meta name="author" content="INFOSECURE+">
+    <meta property="og:title" content="Nous contacter — INFOSECURE+">
+    <meta property="og:description" content="Formulaire de contact et support technique INFOSECURE+.">
+    <meta property="og:type" content="website">
+    <link rel="icon" type="image/png" href="assets/img/favicon.png">
+    <link rel="stylesheet" href="assets/css/styles.css">
+    <title>Contact — INFOSECURE+ | Support & Assistance</title>
+</head>
+<body>
+    <!-- Skip to main content link -->
+    <a href="#main" class="skip-link">Aller au contenu principal</a>
+
+    <!-- Header / Navigation -->
+    <header class="header">
+        <div class="header__container">
+            <div class="header__logo-wrapper">
+                <img src="logo1.png" alt="pas chargé" class="header__logo">
+                <span class="header__brand">INFOSECURE+</span>
+            </div>
+            
+            <!-- Hamburger menu button -->
+            <button class="hamburger" id="hamburger-menu" aria-label="Menu de navigation" aria-expanded="false">
+                <span class="hamburger__line"></span>
+                <span class="hamburger__line"></span>
+                <span class="hamburger__line"></span>
+            </button>
+
+            <!-- Navigation -->
+            <nav class="nav" id="nav-menu" role="navigation" aria-label="Navigation principale">
+                <ul class="nav__list">
+                    <li class="nav__item"><a href="index.html" class="nav__link">Accueil</a></li>
+                    <li class="nav__item"><a href="produits.html" class="nav__link">Produits</a></li>
+                    <li class="nav__item"><a href="equipe.html" class="nav__link">Équipe</a></li>
+                    <li class="nav__item"><a href="contact.html" class="nav__link nav__link--active">Contact</a></li>
+                    <li class="nav__item"><a href="commandes.html" class="nav__link">Commandes</a></li>
+                    <li class="nav__item"><a href="compte.html" class="nav__link">Compte</a></li>
+                    <li class="nav__item nav__item--cta"><a href="index.html#essai-gratuit" class="btn btn--primary nav__cta">Essai gratuit 30 jours</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main id="main">
+        <!-- Page Hero -->
+        <section class="page-hero">
+            <div class="page-hero__content">
+                <h1 class="page-hero__title">Nous vous écoutons</h1>
+                <p class="page-hero__subtitle">Une question ? Une remarque ? Contactez nos experts en sécurité informatique.</p>
+            </div>
+        </section>
+
+        <!-- Contact Grid -->
+        <section class="section section--contact">
+            <div class="container">
+                <div class="contact-grid">
+                    <!-- Contact Form -->
+                    <div class="contact-form-wrapper">
+                        <h2 class="section__title">Formulaire de contact</h2>
+                        <form class="contact-form" id="contact-form" method="post" novalidate aria-label="Formulaire de contact">
+                            <div class="form-group">
+                                <label for="form-name" class="form-label">Nom <span aria-label="obligatoire">*</span></label>
+                                <input type="text" id="form-name" name="name" class="form-input" required aria-required="true" placeholder="Votre nom complet">
+                                <span class="form-error" role="alert"></span>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="form-email" class="form-label">Email <span aria-label="obligatoire">*</span></label>
+                                <input type="email" id="form-email" name="email" class="form-input" required aria-required="true" placeholder="votre@email.com">
+                                <span class="form-error" role="alert"></span>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="form-subject" class="form-label">Sujet <span aria-label="obligatoire">*</span></label>
+                                <select id="form-subject" name="subject" class="form-input" required aria-required="true">
+                                    <option value="">-- Sélectionnez un sujet --</option>
+                                    <option value="general">Demande générale</option>
+                                    <option value="support">Support technique</option>
+                                    <option value="sales">Vente / Tarifs</option>
+                                    <option value="billing">Facturation</option>
+                                    <option value="partner">Partenariat</option>
+                                </select>
+                                <span class="form-error" role="alert"></span>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="form-message" class="form-label">Message <span aria-label="obligatoire">*</span></label>
+                                <textarea id="form-message" name="message" class="form-input form-textarea" required aria-required="true" rows="6" placeholder="Décrivez votre demande en détail (minimum 20 caractères)"></textarea>
+                                <span class="form-error" role="alert"></span>
+                            </div>
+
+                            <div class="form-group form-group--checkbox">
+                                <input type="checkbox" id="form-consent" name="consent" class="form-checkbox" required aria-required="true">
+                                <label for="form-consent" class="form-label form-label--inline">J'accepte la <a href="#" class="link">politique de confidentialité</a> et les <a href="#" class="link">conditions d'utilisation</a> <span aria-label="obligatoire">*</span></label>
+                                <span class="form-error" role="alert"></span>
+                            </div>
+
+                            <button type="submit" class="btn btn--primary btn--lg">Envoyer mon message</button>
+                            <div class="form-message form-message--success" role="status" aria-live="polite" style="display: none;">
+                                ✓ Merci ! Votre message a bien été envoyé. Nous vous recontacterons sous peu.
+                            </div>
+                        </form>
+                    </div>
+
+                    <!-- Contact Info -->
+                    <div class="contact-info">
+                        <h2 class="section__title">Service client</h2>
+                        
+                        <div class="contact-info__block">
+                            <h3 class="contact-info__heading">📞 Téléphone</h3>
+                            <p class="contact-info__text">
+                                <a href="tel:+33123456789" class="link">+33 (0)1 23 45 67 89</a>
+                            </p>
+                            <p class="contact-info__meta">Lun–Ven 9h–18h (CET) | Samedi 10h–14h</p>
+                        </div>
+
+                        <div class="contact-info__block">
+                            <h3 class="contact-info__heading">✉️ Email</h3>
+                            <p class="contact-info__text">
+                                <a href="mailto:support@infosecureplus.fr" class="link">support@infosecureplus.fr</a>
+                            </p>
+                            <p class="contact-info__text">
+                                <a href="mailto:sales@infosecureplus.fr" class="link">sales@infosecureplus.fr</a>
+                            </p>
+                            <p class="contact-info__meta">Réponse sous 24h</p>
+                        </div>
+
+                        <div class="contact-info__block">
+                            <h3 class="contact-info__heading">🏢 Adresse</h3>
+                            <p class="contact-info__text">
+                                INFOSECURE+<br>
+                                123 Avenue de la République<br>
+                                75011 Paris, France
+                            </p>
+                        </div>
+
+                        <div class="contact-info__block">
+                            <h3 class="contact-info__heading">🎯 SLA Support</h3>
+                            <ul class="contact-info__list">
+                                <li><strong>Critique :</strong> 1h</li>
+                                <li><strong>Urgent :</strong> 4h</li>
+                                <li><strong>Normal :</strong> 24h</li>
+                                <li><strong>Général :</strong> 48h</li>
+                            </ul>
+                        </div>
+
+                        <hr class="divider">
+
+                        <div class="contact-info__block">
+                            <h3 class="contact-info__heading">Heures d'ouverture</h3>
+                            <p class="contact-info__text">
+                                <strong>Lundi–Vendredi :</strong> 9h–18h CET<br>
+                                <strong>Samedi :</strong> 10h–14h CET<br>
+                                <strong>Dimanche :</strong> Fermé
+                            </p>
+                            <p class="contact-info__meta">Urgence 24/7 pour les clients Enterprise</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Toast notification -->
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer__container">
+            <div class="footer__section">
+                <h4 class="footer__title">INFOSECURE+</h4>
+                <ul class="footer__links">
+                    <li><a href="index.html" class="footer__link">Accueil</a></li>
+                    <li><a href="produits.html" class="footer__link">Produits</a></li>
+                    <li><a href="equipe.html" class="footer__link">Équipe</a></li>
+                    <li><a href="contact.html" class="footer__link">Contact</a></li>
+                </ul>
+            </div>
+
+            <div class="footer__section">
+                <h4 class="footer__title">Légal</h4>
+                <ul class="footer__links">
+                    <li><a href="#" class="footer__link">Conditions Générales de Vente</a></li>
+                    <li><a href="#" class="footer__link">Politique de Confidentialité</a></li>
+                    <li><a href="#" class="footer__link">Mentions Légales</a></li>
+                    <li><a href="#" class="footer__link">Cookies</a></li>
+                </ul>
+            </div>
+
+            <div class="footer__section">
+                <h4 class="footer__title">Support</h4>
+                <ul class="footer__links">
+                    <li><a href="contact.html" class="footer__link">Centre d'aide</a></li>
+                    <li><a href="contact.html" class="footer__link">Contact Support</a></li>
+                    <li><a href="#" class="footer__link">Documentation</a></li>
+                    <li><a href="#" class="footer__link">Signaler un bug</a></li>
+                </ul>
+            </div>
+
+            <div class="footer__section">
+                <h4 class="footer__title">Réseaux sociaux</h4>
+                <div class="social-links">
+                    <a href="#" class="social-link" aria-label="LinkedIn">in</a>
+                    <a href="#" class="social-link" aria-label="Twitter">𝕏</a>
+                    <a href="#" class="social-link" aria-label="Facebook">f</a>
+                    <a href="#" class="social-link" aria-label="YouTube">▶</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer__bottom">
+            <p class="footer__copyright">&copy; 2026 INFOSECURE+ — Tous droits réservés. La sécurité avec un temps d'avance.</p>
+            <p class="footer__contact">
+                <span class="footer__email">contact@infosecureplus.fr</span> | 
+                <span class="footer__phone">+33 (0)1 23 45 67 89</span>
+            </p>
+        </div>
+    </footer>
+
+    <script src="assets/js/app.js" defer></script>
+</body>
+</html>

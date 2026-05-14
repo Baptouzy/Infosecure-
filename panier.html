@@ -1,0 +1,352 @@
+<!doctype html>
+<html lang="fr">
+<head>
+	<meta charset="utf-8">
+	<title>Panier - INFOSECURE+</title>
+	<link rel="stylesheet" href="index.css">
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Special+Gothic+Expanded+One&display=swap" rel="stylesheet">
+	<style>
+		.panier-container {
+			display: grid;
+			grid-template-columns: 2fr 1fr;
+			gap: 30px;
+			margin-bottom: 40px;
+		}
+
+		.panier-vide {
+			text-align: center;
+			padding: 60px 20px;
+		}
+
+		.panier-vide h2 {
+			color: #7bb8f0;
+			font-size: 2em;
+		}
+
+		.panier-vide p {
+			font-size: 1.1em;
+			margin-bottom: 30px;
+		}
+
+		.panier-vide button {
+			padding: 12px 30px;
+		}
+
+		.articles-panier {
+			background: linear-gradient(135deg, rgba(0, 51, 102, 0.9) 0%, rgba(0, 68, 136, 0.9) 100%);
+			padding: 25px;
+			border-radius: 12px;
+			border: 1px solid rgba(85, 160, 234, 0.2);
+		}
+
+		.article-panier {
+			background: rgba(0, 17, 34, 0.8);
+			padding: 15px;
+			border-radius: 8px;
+			margin-bottom: 15px;
+			border: 1px solid rgba(85, 160, 234, 0.15);
+			display: flex;
+			gap: 15px;
+			align-items: center;
+		}
+
+		.article-panier img {
+			width: 80px;
+			height: 80px;
+			object-fit: cover;
+			border-radius: 5px;
+		}
+
+		.article-infos {
+			flex: 1;
+		}
+
+		.article-infos h3 {
+			color: #7bb8f0;
+			margin: 0 0 5px 0;
+			font-size: 0.95em;
+		}
+
+		.article-infos p {
+			margin: 3px 0;
+			color: #e0e0e0;
+			font-size: 0.85em;
+		}
+
+		.article-controles {
+			display: flex;
+			gap: 10px;
+			align-items: center;
+		}
+
+		.quantite-ctrl {
+			display: flex;
+			align-items: center;
+			gap: 5px;
+			border: 1px solid rgba(85, 160, 234, 0.3);
+			border-radius: 3px;
+			padding: 2px 5px;
+		}
+
+		.quantite-ctrl button {
+			background: #55a0ea;
+			color: white;
+			border: none;
+			width: 25px;
+			height: 25px;
+			cursor: pointer;
+			border-radius: 2px;
+		}
+
+		.quantite-ctrl button:hover {
+			background: #7bb8f0;
+		}
+
+		.resume-commande {
+			background: linear-gradient(135deg, rgba(0, 51, 102, 0.9) 0%, rgba(0, 68, 136, 0.9) 100%);
+			padding: 25px;
+			border-radius: 12px;
+			border: 1px solid rgba(85, 160, 234, 0.2);
+			position: sticky;
+			top: 120px;
+		}
+
+		.resume-commande h3 {
+			color: #7bb8f0;
+			margin-top: 0;
+			border-bottom: 1px solid rgba(85, 160, 234, 0.3);
+			padding-bottom: 15px;
+		}
+
+		.ligne-resume {
+			display: flex;
+			justify-content: space-between;
+			margin: 15px 0;
+			color: #e0e0e0;
+		}
+
+		.ligne-resume.total {
+			border-top: 2px solid #55a0ea;
+			padding-top: 15px;
+			margin-top: 20px;
+			color: #55a0ea;
+			font-weight: bold;
+		}
+
+		.btn-payer {
+			width: 100%;
+			padding: 15px;
+			margin-top: 20px;
+			background: linear-gradient(135deg, #55a0ea 0%, #7bb8f0 100%);
+			color: #000;
+			border: none;
+			border-radius: 8px;
+			cursor: pointer;
+			font-weight: bold;
+		}
+
+		.btn-payer:hover {
+			transform: translateY(-2px);
+			box-shadow: 0 10px 30px rgba(85, 160, 234, 0.4);
+		}
+
+		.btn-supprimer {
+			background: #aa2222;
+			color: white;
+			border: none;
+			padding: 5px 10px;
+			border-radius: 3px;
+			cursor: pointer;
+			font-size: 0.85em;
+		}
+
+		.btn-supprimer:hover {
+			background: #cc3333;
+		}
+	</style>
+</head>
+<body>
+	<header class="up">
+		<div>
+			<h1 class="title">INFOSECURE+</h1>
+		</div>
+		<div class="imagelogo">
+			<img src="img/MiniLogo-InfoSecure+Upscaled.png" alt="Logo INFOSECURE+">
+		</div>
+		<nav>
+			<ul>
+				<li><a href="index.html">Accueil</a></li>
+				<li><a href="produits.html">Produits</a></li>
+				<li><a href="equipe.html">Équipe</a></li>
+				<li><a href="support.html">Support</a></li>
+				<li><a href="panier.html">🛒 Panier</a></li>
+			</ul>
+		</nav>
+	</header>
+
+	<main>
+		<section id="panier-section">
+			<h2>Votre Panier</h2>
+
+			<div id="panierVide" class="panier-vide">
+				<h2>🛒 Votre panier est vide</h2>
+				<p>Commencez vos achats en découvrant nos produits antivirus.</p>
+				<button onclick="window.location.href='produits.html'">Voir les produits</button>
+			</div>
+
+			<div id="panierPlein" style="display: none;">
+				<div class="panier-container">
+					<div class="articles-panier">
+						<h3 style="margin-top: 0; color: #55a0ea;">Articles du panier</h3>
+						<div id="listePanier"></div>
+					</div>
+
+					<div class="resume-commande">
+						<h3>Résumé de commande</h3>
+						<div class="ligne-resume">
+							<span>Sous-total:</span>
+							<span id="sousTotal">0.00€</span>
+						</div>
+						<div class="ligne-resume">
+							<span>Frais:</span>
+							<span id="frais">2.99€</span>
+						</div>
+						<div class="ligne-resume total">
+							<span>Total:</span>
+							<span id="total">0.00€</span>
+						</div>
+						<button class="btn-payer" onclick="alert('Paiement non disponible en démo')">Procéder au paiement</button>
+						<button onclick="window.location.href='produits.html'" style="width: 100%; padding: 12px; margin-top: 10px; background: rgba(85, 160, 234, 0.2); color: #55a0ea; border: 2px solid #55a0ea; border-radius: 8px; cursor: pointer;">Continuer les achats</button>
+					</div>
+				</div>
+			</div>
+		</section>
+	</main>
+
+	<footer>
+		<p>&copy; 2026 INFOSECURE+. Tous droits réservés.</p>
+		<p>Contact : info@infosecureplus.com | Téléphone : +33 1 23 45 67 89</p>
+	</footer>
+
+	<script>
+		// Variable globale
+		let panier = [];
+
+		// Charger le panier au démarrage
+		function chargerPanier() {
+			try {
+				const data = localStorage.getItem('panier_site');
+				console.log('Data récupérée du localStorage:', data);
+				if (data) {
+					panier = JSON.parse(data);
+					console.log('✓ Panier chargé:', panier);
+				} else {
+					console.log('Aucune donnée dans localStorage');
+					panier = [];
+				}
+			} catch(e) {
+				console.log('Erreur chargement:', e);
+				panier = [];
+			}
+			console.log('Affichage du panier avec', panier.length, 'articles');
+			afficherPanier();
+		}
+
+		// Sauvegarder
+		function sauvegarder() {
+			localStorage.setItem('panier_site', JSON.stringify(panier));
+		}
+
+		// Afficher le panier
+		function afficherPanier() {
+			console.log('=== AFFICHAGE PANIER ===');
+			console.log('Panier actuel:', panier);
+			console.log('Nombre articles:', panier.length);
+			
+			const vide = document.getElementById('panierVide');
+			const plein = document.getElementById('panierPlein');
+			const liste = document.getElementById('listePanier');
+
+			if (!vide || !plein || !liste) {
+				console.error('Éléments HTML manquants!');
+				return;
+			}
+
+			if (panier.length === 0) {
+				console.log('→ Affichage: PANIER VIDE');
+				vide.style.display = 'block';
+				plein.style.display = 'none';
+				return;
+			}
+
+			console.log('→ Affichage: PANIER PLEIN avec', panier.length, 'articles');
+			vide.style.display = 'none';
+			plein.style.display = 'block';
+
+			liste.innerHTML = '';
+			let total = 0;
+
+			panier.forEach((art, i) => {
+				console.log('Article', i, ':', art);
+				const qt = art.quantite || 1;
+				const prix = parseFloat(art.prix) || 0;
+				const st = prix * qt;
+				total += st;
+
+				const html = `
+					<div class="article-panier">
+						<img src="${art.image}" alt="${art.nom}">
+						<div class="article-infos">
+							<h3>${art.nom}</h3>
+							<p>${art.description}</p>
+						</div>
+						<div class="article-controles">
+							<div class="quantite-ctrl">
+								<button onclick="modQte(${i}, -1)">−</button>
+								<span>${qt}</span>
+								<button onclick="modQte(${i}, 1)">+</button>
+							</div>
+							<div style="color: #55a0ea; font-weight: bold; min-width: 70px; text-align: right;">${st.toFixed(2)}€</div>
+							<button class="btn-supprimer" onclick="suppArt(${i})">X</button>
+						</div>
+					</div>
+				`;
+
+				const div = document.createElement('div');
+				div.innerHTML = html;
+				liste.appendChild(div.firstElementChild);
+			});
+
+			const frais = 2.99;
+			const final = total + frais;
+
+			document.getElementById('sousTotal').textContent = total.toFixed(2) + '€';
+			document.getElementById('frais').textContent = frais.toFixed(2) + '€';
+			document.getElementById('total').textContent = final.toFixed(2) + '€';
+		}
+
+		// Modifier quantité
+		function modQte(i, d) {
+			panier[i].quantite += d;
+			if (panier[i].quantite <= 0) {
+				panier.splice(i, 1);
+			}
+			sauvegarder();
+			afficherPanier();
+		}
+
+		// Supprimer article
+		function suppArt(i) {
+			panier.splice(i, 1);
+			sauvegarder();
+			afficherPanier();
+		}
+
+		// Au chargement
+		console.log('Page panier.html chargée');
+		window.addEventListener('load', chargerPanier);
+	</script>
+</body>
+</html>
